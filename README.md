@@ -1,10 +1,5 @@
 # Chest X-Ray Pneumonia Detection with Deep Learning
 
-![Python](https://img.shields.io/badge/Python-3.10%E2%80%933.12-3776AB?logo=python&logoColor=white)
-![TensorFlow](https://img.shields.io/badge/TensorFlow-2.15%2B-FF6F00?logo=tensorflow&logoColor=white)
-![Task](https://img.shields.io/badge/Task-Binary%20Image%20Classification-blue)
-![Domain](https://img.shields.io/badge/Domain-Medical%20Imaging-informational)
-
 A comparative study of three deep learning approaches for detecting pneumonia in pediatric chest X-rays: a custom CNN trained from scratch, and two ImageNet-pretrained networks (MobileNetV2 and ResNet50) adapted with transfer learning and fine-tuning. UMT521 course project.
 
 **Best model: MobileNetV2, with 86.2% test accuracy, 0.973 ROC-AUC and 99.0% sensitivity, trained in about 26 minutes.**
@@ -49,14 +44,6 @@ The original validation folder has only 16 images, so it was merged into the tra
 | Train | 1,075 | 3,120 | 4,195 |
 | Validation | 274 | 763 | 1,037 |
 | Test | 234 | 390 | 624 |
-
-<p align="center">
-  <img src="04_Results/class_distribution.png" width="80%" alt="Class distribution across splits">
-</p>
-
-<p align="center">
-  <img src="04_Results/sample_images.png" width="80%" alt="Sample NORMAL and PNEUMONIA X-rays">
-</p>
 
 The dataset itself is not stored in this repository. The script downloads it automatically. See `03_Dataset/DATASET_INFO.md` and `03_Dataset/samples/`.
 
@@ -106,32 +93,7 @@ The dataset itself is not stored in this repository. The script downloads it aut
 
 Training times were measured on the hardware used for this run and will differ on other machines.
 
-### Figures
-
-<p align="center">
-  <img src="04_Results/model_comparison_bar.png" width="55%" alt="Model comparison bar chart">
-  <img src="04_Results/roc_curves.png" width="36%" alt="ROC curves">
-</p>
-
-<p align="center">
-  <img src="04_Results/confusion_matrix_custom_cnn.png" width="31%" alt="Confusion matrix, custom CNN">
-  <img src="04_Results/confusion_matrix_mobilenetv2.png" width="31%" alt="Confusion matrix, MobileNetV2">
-  <img src="04_Results/confusion_matrix_resnet50.png" width="31%" alt="Confusion matrix, ResNet50">
-</p>
-
-### Training curves
-
-<p align="center">
-  <img src="04_Results/training_curves_custom_cnn.png" width="85%" alt="Training curves, custom CNN">
-</p>
-<p align="center">
-  <img src="04_Results/training_curves_mobilenetv2.png" width="85%" alt="Training curves, MobileNetV2">
-</p>
-<p align="center">
-  <img src="04_Results/training_curves_resnet50.png" width="85%" alt="Training curves, ResNet50">
-</p>
-
-The dashed line marks where fine-tuning begins for the transfer models.
+Confusion matrices, ROC curves, training curves and the model comparison chart are saved in `04_Results/` (see the file table below).
 
 ## Discussion
 
@@ -145,17 +107,7 @@ The dashed line marks where fine-tuning begins for the transfer models.
 
 ### Error analysis
 
-The grids below show the first eight errors per model in test-set order. All of them are healthy X-rays predicted as pneumonia. Several of the same images are misclassified by more than one model, including hazy, low-contrast infant X-rays that received very high pneumonia probabilities, and images with arms or other objects in the field of view. This suggests some errors come from image quality and acquisition differences, not only from model choice.
-
-<p align="center">
-  <img src="04_Results/misclassified_custom_cnn.png" width="95%" alt="Misclassified examples, custom CNN">
-</p>
-<p align="center">
-  <img src="04_Results/misclassified_mobilenetv2.png" width="95%" alt="Misclassified examples, MobileNetV2">
-</p>
-<p align="center">
-  <img src="04_Results/misclassified_resnet50.png" width="95%" alt="Misclassified examples, ResNet50">
-</p>
+The saved error-analysis plots (`04_Results/misclassified_<model>.png`) show the first eight errors per model in test-set order. All of them are healthy X-rays predicted as pneumonia. Several of the same images are misclassified by more than one model, including hazy, low-contrast infant X-rays that received very high pneumonia probabilities, and images with arms or other objects in the field of view. This suggests some errors come from image quality and acquisition differences, not only from model choice.
 
 Full per-class precision, recall and F1 for each model are in `04_Results/classification_report_*.txt`.
 
@@ -247,4 +199,4 @@ This project is for educational purposes only. It is not a medical device and mu
 
 1. D. S. Kermany et al., "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning," *Cell*, vol. 172, no. 5, pp. 1122-1131, 2018.
 2. M. Sandler et al., "MobileNetV2: Inverted Residuals and Linear Bottlenecks," *CVPR*, 2018.
-3. K. He et al., "Deep Residual Learning for Image Recognition," *CVPR*, 2016.# pneumonia_detection
+3. K. He et al., "Deep Residual Learning for Image Recognition," *CVPR*, 2016.
