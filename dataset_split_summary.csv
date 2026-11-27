@@ -1,0 +1,4 @@
+class,Train,Validation,Test
+PNEUMONIA,3120,763,390
+NORMAL,1075,274,234
+Total,4195,1037,624
