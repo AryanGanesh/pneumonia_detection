@@ -1,0 +1,10 @@
+02_Code/saved_models/
+*.weights.h5
+*.keras
+*.h5
+chest_xray/
+*.zip
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
